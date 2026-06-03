@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Метро Дэш</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.166.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div class="stat" id="score-box"><span class="label">ОЧКИ</span><span id="score">0</span></div>
+      <div class="stat" id="coins-box"><span class="label">МОНЕТЫ</span><span id="coins">0</span></div>
+    </div>
+    <div id="powerup-banner" class="hidden"></div>
+    <div id="train-warning" class="hidden"></div>
+    <div id="danger-vignette" class="hidden"></div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="panel">
+      <h1>МЕТРО ДЭШ</h1>
+      <p id="loading-text">Загрузка ресурсов…</p>
+      <div class="bar"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay hidden">
+    <div class="panel">
+      <h1>МЕТРО ДЭШ</h1>
+      <p>Берегись поездов. Беги по крышам. Собирай монеты.</p>
+      <button id="play-btn">ИГРАТЬ</button>
+      <ul class="controls">
+        <li><b>← →</b> / свайп — смена полосы</li>
+        <li><b>↑</b> / Пробел / свайп вверх — прыжок на поезда</li>
+        <li><b>↓</b> / свайп вниз — подкат</li>
+        <li>забегай по <b>рампам</b> на крыши поездов</li>
+        <li>уворачивайся от <b>встречных поездов</b> — успей сменить полосу</li>
+        <li>хватай <b>джетпак</b>, <b>ховерборд</b> и магнит</li>
+        <li>разбился раз — <b>инспектор</b> уже рядом, не разбейся снова!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h1>ИГРА ОКОНЧЕНА</h1>
+      <p class="result">Очки <span id="final-score">0</span></p>
+      <p class="result">Монеты <span id="final-coins">0</span></p>
+      <p class="result best">Рекорд <span id="best-score">0</span></p>
+      <button id="restart-btn">ЕЩЁ РАЗ</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
